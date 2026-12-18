@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sekhmet Hour — Правила и регламент</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-paper: #0d0d0d;
+      --bg-paper-dark: #050505;
+      --surface: rgba(24, 24, 24, 0.92);
+      --surface-solid: #181818;
+      --ink-main: #f2f2f2;
+      --ink-muted: #a6a6a6;
+      --accent-rose: #d9d9d9;
+      --accent-rose-dark: #2e2e2e;
+      --accent-rose-soft: rgba(255, 255, 255, 0.08);
+      --accent-gold: #ffffff;
+      --accent-gold-soft: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.34);
+      --warn-10-bg: rgba(255, 255, 255, 0.1);
+      --warn-10-text: #e0e0e0;
+      --warn-30-bg: rgba(255, 255, 255, 0.2);
+      --warn-30-text: #ffffff;
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.65);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'EB Garamond', Georgia, serif;
+      color: var(--ink-main);
+      background-color: var(--bg-paper);
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.65;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0),
+        radial-gradient(circle at 15% 12%, rgba(255, 255, 255, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
+        linear-gradient(180deg, #141414 0%, #050505 100%);
+      background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.7);
+      z-index: 200;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(13, 13, 13, 0.88);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-main);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--ink-main);
+      padding: 2px;
+      background: var(--surface-solid);
+      filter: grayscale(100%) contrast(105%);
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .nav a:hover {
+      color: var(--ink-main);
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav a.nav-life,
+    .nav a.nav-info {
+      color: var(--ink-main);
+      border-color: var(--border-strong);
+      background: var(--accent-rose-soft);
+    }
+
+    .nav a.nav-life:hover,
+    .nav a.nav-info:hover {
+      background: var(--ink-main);
+      color: var(--bg-paper-dark);
+    }
+
+    .burger {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 0 9px;
+      transition: var(--transition);
+    }
+
+    .burger span {
+      display: block;
+      height: 1.5px;
+      width: 100%;
+      background: var(--ink-main);
+      transition: var(--transition);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 18px 18px;
+      background: var(--surface-solid);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      animation: fadeDown 0.25s ease;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--ink-main);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-paper);
+      transition: var(--transition);
+    }
+
+    .mobile-menu a:hover {
+      background: var(--ink-main);
+      color: var(--bg-paper-dark);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 36px;
+      text-align: center;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 42px 22px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      outline: 1px solid rgba(255, 255, 255, 0.16);
+      outline-offset: -8px;
+    }
+
+    .ornament {
+      color: var(--ink-muted);
+      font-size: 1.15rem;
+      letter-spacing: 0.35em;
+      margin-bottom: 12px;
+      user-select: none;
+    }
+
+    .logo-wrap {
+      width: 142px;
+      height: 142px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      padding: 6px;
+      border: 1.5px solid var(--ink-main);
+      background: var(--surface-solid);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .logo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(105%);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 16px;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      color: var(--ink-main);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.6rem, 7.5vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink-main);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 28px;
+      color: var(--ink-muted);
+      font-size: 1.12rem;
+      font-style: italic;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      padding: 10px 24px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--ink-main);
+      color: var(--bg-paper-dark);
+      border-color: var(--ink-main);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--ink-main);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-solid);
+      color: var(--ink-main);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: var(--ink-main);
+      color: var(--bg-paper-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost,
+    .btn-gold {
+      background: var(--accent-rose-soft);
+      color: var(--ink-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost:hover,
+    .btn-gold:hover {
+      background: var(--ink-main);
+      color: var(--bg-paper-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Search */
+    .search-box {
+      margin: 14px auto 34px;
+      position: relative;
+      max-width: 600px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 18px 13px 44px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--ink-main);
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input::placeholder {
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .search-box input:focus {
+      border-color: var(--ink-main);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-main);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    /* Sections */
+    .section {
+      padding: 26px 0;
+    }
+
+    .section-divider {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 1.2rem;
+      letter-spacing: 0.4em;
+      margin: 10px 0 6px;
+      opacity: 0.75;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title-group h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.95rem, 4.8vw, 2.5rem);
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.1;
+    }
+
+    .section-title-group p {
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .copy-link-btn {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .copy-link-btn:hover {
+      border-color: var(--ink-main);
+      color: var(--ink-main);
+      background: var(--accent-gold-soft);
+    }
+
+    /* Accordions */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .accordion-item {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .accordion-item:hover {
+      border-color: var(--ink-main);
+      box-shadow: var(--shadow-md);
+    }
+
+    .accordion-item.hidden {
+      display: none;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink-main);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .accordion-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .accordion-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-main);
+      background: var(--accent-gold-soft);
+      color: var(--ink-main);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .accordion-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-paper);
+      color: var(--ink-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .accordion-item.active .accordion-icon {
+      transform: rotate(45deg);
+      background: var(--ink-main);
+      border-color: var(--ink-main);
+      color: var(--bg-paper-dark);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .accordion-inner {
+      padding: 16px 20px 20px;
+      color: var(--ink-main);
+      font-size: 1.04rem;
+      border-top: 1px double var(--border);
+    }
+
+    .rule-note {
+      background: var(--accent-gold-soft);
+      border-left: 3px solid var(--ink-main);
+      padding: 12px 15px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      font-size: 1.01rem;
+    }
+
+    .rule-note:last-child {
+      margin-bottom: 0;
+    }
+
+    .rule-card {
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .rule-card:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .rule-card h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink-main);
+    }
+
+    .rule-card ol,
+    .rule-card ul {
+      padding-left: 22px;
+      margin: 6px 0 8px;
+    }
+
+    .rule-card li {
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-10 {
+      background: var(--warn-10-bg);
+      color: var(--warn-10-text);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .badge-30 {
+      background: var(--warn-30-bg);
+      color: var(--warn-30-text);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .badge-info {
+      background: var(--accent-gold-soft);
+      color: var(--ink-main);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px;
+      padding: 34px 18px 44px;
+      text-align: center;
+      border-top: 1px double var(--border-strong);
+      background: rgba(5, 5, 5, 0.8);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer p {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    /* Scroll to top */
+    .to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--ink-main);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: var(--transition);
+      z-index: 90;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .to-top:hover {
+      background: var(--ink-main);
+      color: var(--bg-paper-dark);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Empty search state */
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 28px;
+      color: var(--ink-muted);
+      font-style: italic;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+    }
+
+    /* Desktop breakpoint */
+    @media (min-width: 768px) {
+      .nav {
+        display: flex;
+      }
+      .burger,
+      .mobile-menu {
+        display: none !important;
+      }
+      .hero {
+        padding: 60px 0 44px;
+      }
+      .hero-card {
+        padding: 54px 48px;
+      }
+      .logo-wrap {
+        width: 158px;
+        height: 158px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <img src="logo.jpg" alt="Логотип Sekhmet Hour" />
+        <span>Sekhmet Hour</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#rules">Rules</a>
+        <a href="#admins">Admins</a>
+        <a href="https://t.me/sekhmethour_life" target="_blank" rel="noopener noreferrer" class="nav-life">Life</a>
+        <a href="https://t.me/sekhmethour_info" target="_blank" rel="noopener noreferrer" class="nav-info">Info</a>
+        <a href="https://t.me/applicationssekhmethour_bot" target="_blank" rel="noopener noreferrer">Заявки</a>
+      </nav>
+
+      <button class="burger" id="burgerBtn" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#rules">Правила (Rules)</a>
+      <a href="#admins">Для админов (Admins)</a>
+      <a href="https://t.me/sekhmethour_life" target="_blank" rel="noopener noreferrer">Life</a>
+      <a href="https://t.me/sekhmethour_info" target="_blank" rel="noopener noreferrer">Info</a>
+      <a href="https://t.me/applicationssekhmethour_bot" target="_blank" rel="noopener noreferrer">Подать заявку в бот</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero reveal">
+      <div class="hero-card">
+        <div class="ornament">✦ ❦ ✦</div>
+        <div class="logo-wrap">
+          <img src="logo.jpg" alt="Логотип флуда Sekhmet Hour" />
+        </div>
+        <span class="hero-badge">Telegram Flood Community</span>
+        <h1>Sekhmet Hour</h1>
+        <p>Уютное пространство для общения, шуток и ламповой атмосферы. Ознакомься с правилами, чтобы всем было комфортно.</p>
+        <div class="hero-actions">
+          <a href="#rules" class="btn btn-primary">Rules</a>
+          <a href="#admins" class="btn btn-secondary">Admins</a>
+          <a href="https://t.me/sekhmethour_life" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Life</a>
+          <a href="https://t.me/sekhmethour_info" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Info</a>
+          <a href="https://t.me/applicationssekhmethour_bot" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Подать заявку</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search -->
+    <div class="search-box reveal">
+      <span class="search-icon">✦</span>
+      <input
+        type="text"
+        id="ruleSearch"
+        placeholder="Быстрый поиск по правилам (например: спам, политика, стажировка)..."
+      />
+    </div>
+
+    <!-- Rules Section -->
+    <section id="rules" class="section reveal">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Правила для участников</h2>
+          <p>Нажми на любой раздел, чтобы раскрыть подробности</p>
+        </div>
+        <button class="copy-link-btn" data-copy="#rules">Скопировать ссылку</button>
+      </div>
+
+      <div class="accordion-list">
+        <!-- Block 1 -->
+        <div class="accordion-item active">
+          <button class="accordion-trigger">
+            <span class="accordion-title">
+              <span class="accordion-num">I</span>
+              Общие положения и комфорт
+            </span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="rule-note">
+                Администрация имеет право дать наказание участнику, если считает его поведение неприемлемым или если человек нарушает покой других участников.
+              </div>
+              <div class="rule-note">
+                Если ваше сообщение может задеть, обидеть, оскорбить или испортить настроение другому участнику — лучше не отправляйте его.
+              </div>
+              <div class="rule-note">
+                Если вас задели шутки участника, напишите об этом владельцам или админам с просьбой выдать наказание. Убедительная просьба объяснить ситуацию и написать, что именно вам не понравилось; если есть возможность, также сказать об этом человеку лично.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Block 2: Aggression -->
+        <div class="accordion-item">
+          <button class="accordion-trigger">
+            <span class="accordion-title">
+              <span class="accordion-num">II</span>
+              Агрессия и оскорбления
+            </span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="rule-card">
+                <p>Исключением является их употребление в шуточной форме и понимание обеих сторон, что это шутка.</p>
+                <span class="badge badge-10">Наказание: мут 1 час + варн 10 дней</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Block 3: Spam -->
+        <div class="accordion-item">
+          <button class="accordion-trigger">
+            <span class="accordion-title">
+              <span class="accordion-num">III</span>
+              Спам
+            </span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="rule-card">
+                <p>Спамом считается:</p>
+                <ol>
+                  <li>Злоупотребление командами в боте (→ больше 3 в минуту ←).</li>
+                  <li>Больше 3 стикеров в минуту.</li>
+                  <li>3 сообщения с бессмысленным набором букв.</li>
+                </ol>
+                <span class="badge badge-30">Наказание: мут 1 час + варн на месяц</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Block 4: Shock content -->
+        <div class="accordion-item">
+          <button class="accordion-trigger">
+            <span class="accordion-title">
+              <span class="accordion-num">IV</span>
+              Шок-контент и порнография
+            </span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="rule-card">
+                <p>Публикация любого шок-контента и материалов 18+ строго запрещена.</p>
+                <span class="badge badge-30">Наказание: мут 1 час + варн на месяц</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Block 5: Forbidden topics & conflicts -->
+        <div class="accordion-item">
+          <button class="accordion-trigger">
+            <span class="accordion-title">
+              <span class="accordion-num">V</span>
+              Запрещённые темы и конфликты
+            </span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="rule-card">
+                <h4>Обсуждение запрещённых тем</h4>
+                <p>Запрещёнными темами являются:</p>
+                <ol>
+                  <li>Религия</li>
+                  <li>Политика</li>
+                  <li>Война</li>
+                </ol>
+                <p class="rule-note" style="margin-top:8px;">
+                  <strong>• Исключение:</strong> сообщения, содержащие описание личного опыта столкновения с угрозой (например, «надо мной пролетел беспилотник»), разрешены только в контексте личной безопасности и не должны переходить в политическую дискуссию.
+                </p>
+                <span class="badge badge-30">Наказание: мут 1 час + варн на месяц</span>
+              </div>
+
+              <div class="rule-card">
+                <h4>Ссоры и конфликты</h4>
+                <p>Если вы застали ссору — сразу сообщите админам.</p>
+                <span class="badge badge-10">Наказание: мут 1 час + варн 10 дней</span>
+              </div>
+
+              <div class="rule-card">
+                <h4>Негативные высказывания о людях другой расовой принадлежности</h4>
+                <span class="badge badge-30">Наказание: мут 1 час + варн 1 месяц</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider">· ❦ ·</div>
+
+    <!-- Admins Section -->
+    <section id="admins" class="section reveal">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Регламент администрации</h2>
+          <p>Обязанности, нарушения и правила стажировки</p>
+        </div>
+        <button class="copy-link-btn" data-copy="#admins">Скопировать ссылку</button>
+      </div>
+
+      <div class="accordion-list">
+        <!-- Admin Block 1 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger">
+            <span class="accordion-title">
+              <span class="accordion-num">I</span>
+              Положение и обязанности
+            </span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="rule-note">
+                <strong>Помните:</strong> если вы являетесь админом, это не значит, что вы имеете право ставить себя выше других.
+              </div>
+              <div class="rule-card">
+                <h4>Основные правила</h4>
+                <ul>
+                  <li>Выполнять свои обязанности.</li>
+                  <li>Если задача выдана владельцем — выполните её в срок.</li>
+                  <li>Если сроки сдвигаются, просьба предупредить об этом заранее.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Block 2 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger">
+            <span class="accordion-title">
+              <span class="accordion-num">II</span>
+              Нарушения и предупреждения
+            </span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="rule-card">
+                <h4>Небольшие ошибки, мелкие нарушения</h4>
+                <span class="badge badge-10">Личное предупреждение</span>
+              </div>
+              <div class="rule-card">
+                <h4>Серьёзные и регулярные нарушения</h4>
+                <p>Регулярное невыполнение обязанностей, нарушение правил, грубое отношение к участникам, использование прав администратора в своих целях.</p>
+                <span class="badge badge-30">Лишение админки</span>
+              </div>
+              <div class="rule-note" style="margin-top:12px;">
+                Личное предупреждение даётся на месяц. <strong>3 личных предупреждения = лишение админки.</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Block 3 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger">
+            <span class="accordion-title">
+              <span class="accordion-num">III</span>
+              ᴄᴛᴀжиᴩᴏʙᴋᴀ и ᴄᴛᴀжёᴩы
+            </span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="rule-card">
+                <ul>
+                  <li>Стажировка длится <strong>2 недели</strong>.</li>
+                  <li>Стажироваться на админа можно только после <strong>трёх проведённых месяцев</strong> во флуде.</li>
+                  <li>При отсутствии активности или невыполнении своих обязанностей стажёр будет снят со стажировки либо его срок стажировки будет продлён.</li>
+                </ul>
+                <span class="badge badge-info">Заявки: @applicationssekhmethour_bot</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="no-results" id="noResults">
+      Ничего не найдено по вашему запросу. Попробуйте другое слово.
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-actions">
+      <a href="https://t.me/sekhmethour_life" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Life</a>
+      <a href="https://t.me/sekhmethour_info" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Info</a>
+      <a href="https://t.me/applicationssekhmethour_bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Подать заявку</a>
+    </div>
+    <p>© 2026 Sekhmet Hour • Берегите атмосферу и уважайте друг друга</p>
+  </footer>
+
+  <button class="to-top" id="toTopBtn" aria-label="Наверх">↑</button>
+
+  <script>
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    burgerBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    const accordionItems = document.querySelectorAll('.accordion-item');
+
+    function setAccordionHeight(item) {
+      const content = item.querySelector('.accordion-content');
+      if (item.classList.contains('active')) {
+        content.style.maxHeight = content.scrollHeight + 'px';
+      } else {
+        content.style.maxHeight = '0px';
+      }
+    }
+
+    accordionItems.forEach(item => {
+      setAccordionHeight(item);
+      const trigger = item.querySelector('.accordion-trigger');
+      trigger.addEventListener('click', () => {
+        item.classList.toggle('active');
+        setAccordionHeight(item);
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      accordionItems.forEach(setAccordionHeight);
+    });
+
+    const searchInput = document.getElementById('ruleSearch');
+    const noResults = document.getElementById('noResults');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      accordionItems.forEach(item => {
+        const text = item.innerText.toLowerCase();
+        if (!query || text.includes(query)) {
+          item.classList.remove('hidden');
+          visibleCount++;
+          if (query) {
+            item.classList.add('active');
+            setAccordionHeight(item);
+          }
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+
+    document.querySelectorAll('.copy-link-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const hash = btn.getAttribute('data-copy');
+        const url = window.location.origin + window.location.pathname + hash;
+        navigator.clipboard?.writeText(url).then(() => {
+          const oldText = btn.textContent;
+          btn.textContent = 'Скопировано!';
+          setTimeout(() => { btn.textContent = oldText; }, 1800);
+        });
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const toTopBtn = document.getElementById('toTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 360) {
+        toTopBtn.classList.add('show');
+      } else {
+        toTopBtn.classList.remove('show');
+      }
+    });
+
+    toTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
